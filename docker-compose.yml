@@ -5,18 +5,22 @@ services:
     container_name: studentapp-container
     ports:
       - "8081:8081"
+    network: springboot-dn-net
     environment:
       DB_HOST: mysql
       DB_NAME: dockercompose
       DB_USERNAME: root
       DB_PASSWORD: root9999
     depends_on:
-      mysql:
-        condition: service_healthy
-    restart: always
+      - mysql
+    volumes:
+      - /data/springboot-app
+        
+    
 
   mysql:
     image: mysql:8.4
+    network: springboot-dn-net 
     container_name: mysql-container
     environment:
       MYSQL_ROOT_PASSWORD: root9999
@@ -24,12 +28,6 @@ services:
     
     volumes:
       - mysql-data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-    restart: always
-
-volumes:
-  mysql-data:
+   
+networks:
+  springboot-dn-net:
