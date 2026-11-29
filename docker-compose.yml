@@ -21,8 +21,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root9999
       MYSQL_DATABASE: dockercompose
-    ports:
-      - "3307:3306"
+    
     volumes:
       - mysql-data:/var/lib/mysql
     healthcheck:
