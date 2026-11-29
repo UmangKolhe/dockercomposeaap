@@ -1,0 +1,36 @@
+services:
+
+  studentapp:
+    build: .
+    container_name: studentapp-container
+    ports:
+      - "8081:8081"
+    environment:
+      DB_HOST: mysql
+      DB_NAME: dockercompose
+      DB_USERNAME: root
+      DB_PASSWORD: root9999
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: always
+
+  mysql:
+    image: mysql:8.4
+    container_name: mysql-container
+    environment:
+      MYSQL_ROOT_PASSWORD: root9999
+      MYSQL_DATABASE: dockercompose
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: always
+
+volumes:
+  mysql-data:
